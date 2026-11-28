@@ -5,6 +5,7 @@ import requests
 from bitcoinlib.encoding import EncodingError
 from bitcoinlib.keys import Address
 from rich.console import Console
+from rich.table import Table
 
 BASE_URL = "https://mempool.space/api/address"
 
@@ -12,7 +13,7 @@ console = Console()
 
 
 def banner():
-    version = "v.0.2.0"
+    version = "v.0.3.0"
     logo = pyfiglet.figlet_format("KRADAN", font="doom") 
 
     console.print(logo, style="bold cyan")
@@ -54,21 +55,83 @@ def fetch_utxos(address):
     response.raise_for_status()
     return response.json()
 
+
+def display_overview(address):
+    data = fetch_address_data(address)
+    stats = data["chain_stats"]
+    
+    received_count = stats["funded_txo_count"]
+    received_amount = stats["funded_txo_sum"] / 100_000_000
+    
+    sent_count = stats["spent_txo_count"]
+    sent_amount = stats["spent_txo_sum"] / 100_000_000
+    
+    transaction_count_total = stats["tx_count"]
+    
+    balance = received_amount - sent_amount
+    utxo_count = received_count - sent_count
+    
+    table = Table(title="Address Overview")
+
+    table.add_column("Statistic", style="cyan")
+    table.add_column("Value", justify="right")
+
+    table.add_row("Received Outputs", str(received_count))
+    table.add_row("Spent Outputs", str(sent_count))
+    table.add_row("Total Transactions", str(transaction_count_total))
+
+    table.add_section()
+
+    table.add_row("Received Amount", f"{received_amount:.8f} BTC")
+    table.add_row("Spent Amount", f"{sent_amount:.8f} BTC")
+    table.add_row("Current Balance", f"{balance:.8f} BTC", style="bold green")
+
+    table.add_section()
+
+    table.add_row("Unspent Outputs", str(utxo_count))
+
+    console.print(table)
+
+def exit_program(address):
+    sys.exit(0)
+
 # Example bitcoin address
 # 1BoatSLRHtKNngkdXEeobR76b53LETtpyT
 
+CHOICES = {
+    "Overview": display_overview,
+    "Exit": exit_program
+}
+
 def main():
     banner()
-    
-    user_input_address = input("Address:\n> ")
 
-    if not is_valid_bitcoin_address(user_input_address):
+    address = input("Address:\n> ")
+
+    if not is_valid_bitcoin_address(address):
         print("Invalid Bitcoin address")
-        sys.exit()
+        sys.exit(1)
 
-    address = fetch_address_data(user_input_address)
+    while True:
+        print("\nChoose what information to display:\n")
+
+        for idx, choice in enumerate(CHOICES, start=1):
+            print(f"{idx}. {choice}")
+
+        try:
+            user_choice = int(input("> "))
+        except ValueError:
+            print("Invalid choice")
+            continue
+
+        if not 1 <= user_choice <= len(CHOICES):
+            print("Invalid choice")
+            continue
+
+        selected = list(CHOICES.keys())[user_choice - 1]
+        CHOICES[selected](address)
     
-    print(address)
+    
 
 
 
