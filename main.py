@@ -5,7 +5,7 @@ console = Console()
 
 
 def banner():
-    version = "v.0.1.0"
+    version = "v.0.1.1"
     logo = pyfiglet.figlet_format("KRADAN", font="doom") 
 
     console.print(logo, style="bold cyan")
@@ -20,5 +20,4 @@ def banner():
     console.print()
 
 
-print(pyfiglet.FigletFont.getFonts())
 banner()
