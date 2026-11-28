@@ -1,3 +1,6 @@
+# Example bitcoin address
+# 1BoatSLRHtKNngkdXEeobR76b53LETtpyT
+
 import sys
 
 import pyfiglet
@@ -13,7 +16,7 @@ console = Console()
 
 
 def banner():
-    version = "v.0.3.0"
+    version = "v.0.3.1"
     logo = pyfiglet.figlet_format("KRADAN", font="doom") 
 
     console.print(logo, style="bold cyan")
@@ -93,10 +96,9 @@ def display_overview(address):
     console.print(table)
 
 def exit_program(address):
+    print("KRADAN closed.")
     sys.exit(0)
 
-# Example bitcoin address
-# 1BoatSLRHtKNngkdXEeobR76b53LETtpyT
 
 CHOICES = {
     "Overview": display_overview,
@@ -121,11 +123,11 @@ def main():
         try:
             user_choice = int(input("> "))
         except ValueError:
-            print("Invalid choice")
+            print("Invalid choice - please type a number")
             continue
 
         if not 1 <= user_choice <= len(CHOICES):
-            print("Invalid choice")
+            print("Invalid choice - please choose an available option")
             continue
 
         selected = list(CHOICES.keys())[user_choice - 1]
