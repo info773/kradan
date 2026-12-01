@@ -111,8 +111,12 @@ def display_transactions(address):
     #       status (dict) - (Blockchain confirmation information)
     data = fetch_transactions(address)
     
-    for tx in data:
-        print(f"Transaction: {tx["txid"]}")
+    for idx, tx in enumerate(data, start = 1):
+        txid = tx["txid"]
+        input_count = len(tx["vin"])
+        output_count = len(tx["vout"])
+        
+        print(f"{idx}. TXID: {txid[:5]}...{txid[-5:]} | Inputs: {input_count} | Outputs: {output_count}")
     
     
 
@@ -120,6 +124,7 @@ def exit_program(address):
     print("KRADAN closed.")
     sys.exit(0)
 
+# 1BoatSLRHtKNngkdXEeobR76b53LETtpyT
 
 CHOICES = {
     "Overview": display_overview,
