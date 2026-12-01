@@ -1,0 +1,50 @@
+[
+  {
+    "txid": "abc123...",
+    "version": 2,
+    "locktime": 0,
+    "vin": [
+      {
+        "txid": "def456...",
+        "vout": 0,
+        "prevout": {
+          "scriptpubkey": "0014abc...",
+          "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 abc...",
+          "scriptpubkey_type": "v0_p2wpkh",
+          "scriptpubkey_address": "bc1q_sender...",
+          "value": 50000000
+        },
+        "scriptsig": "",
+        "scriptsig_asm": "",
+        "witness": ["304402...", "02a1b2..."],
+        "is_coinbase": false,
+        "sequence": 4294967295
+      }
+    ],
+    "vout": [
+      {
+        "scriptpubkey": "0014def...",
+        "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 def...",
+        "scriptpubkey_type": "v0_p2wpkh",
+        "scriptpubkey_address": "bc1q_recipient...",
+        "value": 30000000
+      },
+      {
+        "scriptpubkey": "0014ghi...",
+        "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 ghi...",
+        "scriptpubkey_type": "v0_p2wpkh",
+        "scriptpubkey_address": "bc1q_change...",
+        "value": 19999000
+      }
+    ],
+    "size": 222,
+    "weight": 561,
+    "fee": 1000,
+    "status": {
+      "confirmed": true,
+      "block_height": 920000,
+      "block_hash": "000000000abc...",
+      "block_time": 1764500000
+    }
+  }
+]

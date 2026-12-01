@@ -10,6 +10,8 @@ from bitcoinlib.keys import Address
 from rich.console import Console
 from rich.table import Table
 
+# from pprint import pprint
+
 BASE_URL = "https://mempool.space/api/address"
 
 console = Console()
@@ -94,6 +96,25 @@ def display_overview(address):
     table.add_row("Unspent Outputs", str(utxo_count))
 
     console.print(table)
+    
+def display_transactions(address):
+    # data (list)
+    #   Transaction 0 (dict)
+    #       txid
+    #       version - (Transaction format version)
+    #       locktime - (earliest permitted block hieght or time, when applicable)  
+    #       vin (list of inputs)
+    #       vout (list of outputs)
+    #       size - (Transactin size un bytes)
+    #       weight - (Transaction weight in units)
+    #       fee - (fee in satoshi)
+    #       status (dict) - (Blockchain confirmation information)
+    data = fetch_transactions(address)
+    
+    for tx in data:
+        print(f"Transaction: {tx["txid"]}")
+    
+    
 
 def exit_program(address):
     print("KRADAN closed.")
@@ -102,6 +123,7 @@ def exit_program(address):
 
 CHOICES = {
     "Overview": display_overview,
+    "Transactions": display_transactions,
     "Exit": exit_program
 }
 
